@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leonardo Aguiar | Engenharia & Análise de Dados</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Configuração personalizada do Tailwind -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        vivo: {
+                            DEFAULT: '#660099',
+                            hover: '#52007A',
+                            vibrant: '#7800B3',
+                            light: '#9933CC',
+                            soft: '#F8F5FA',
+                            border: '#E9DDF2',
+                            darkBg: '#0D0914',
+                            darkCard: '#161022',
+                            darkBorder: '#2A1E3D'
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(102, 0, 153, 0.08)',
+                        'glow': '0 0 30px rgba(120, 0, 179, 0.22)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos de suporte minimalistas */
+        body {
+            font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .hero-gradient-ring {
+            background: linear-gradient(135deg, #660099 0%, #9933CC 50%, #D9B3FF 100%);
+        }
+
+        .subtle-grid {
+            background-size: 36px 36px;
+            background-image: radial-gradient(circle, rgba(102, 0, 153, 0.07) 1px, transparent 1px);
+        }
+
+        .dark .subtle-grid {
+            background-image: radial-gradient(circle, rgba(153, 51, 204, 0.12) 1px, transparent 1px);
+        }
+
+        /* Animação suave de entrada */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-800 dark:bg-vivo-darkBg dark:text-slate-100 transition-colors duration-300 selection:bg-vivo selection:text-white">
+
+    <!-- Navbar Minimalista Fixa -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-white/85 dark:bg-vivo-darkBg/85 border-b border-slate-100 dark:border-vivo-darkBorder transition-colors duration-300">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+            <!-- Marca / Monograma -->
+            <a href="#inicio" class="flex items-center gap-2.5 group">
+                <span class="w-8 h-8 rounded-xl bg-vivo text-white font-display font-bold text-sm flex items-center justify-center shadow-sm group-hover:bg-vivo-vibrant transition-colors">
+                    LA
+                </span>
+                <span class="font-display font-semibold text-slate-900 dark:text-white tracking-tight text-sm sm:text-base">
+                    Leonardo Aguiar
+                </span>
+            </a>
+
+            <!-- Links de Navegação Desktop -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+                <a href="#experiencia" class="hover:text-vivo dark:hover:text-purple-300 transition-colors">Experiência</a>
+                <a href="#projetos" class="hover:text-vivo dark:hover:text-purple-300 transition-colors">Projetos</a>
+                <a href="#stack" class="hover:text-vivo dark:hover:text-purple-300 transition-colors">Stack</a>
+                <a href="#formacao" class="hover:text-vivo dark:hover:text-purple-300 transition-colors">Formação</a>
+            </nav>
+
+            <!-- Ações Direita (Tema + Contato + Menu Mobile) -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button id="theme-toggle" aria-label="Alternar tema claro ou escuro" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-vivo-soft dark:hover:bg-vivo-darkCard hover:text-vivo transition-colors">
+                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-purple-300"></i>
+                </button>
+
+                <a href="#contato" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-vivo hover:bg-vivo-hover text-white text-xs sm:text-sm font-medium transition-all shadow-sm hover:shadow">
+                    <span>Contato</span>
+                </a>
+
+                <!-- Botão Mobile -->
+                <button id="mobile-menu-btn" aria-label="Abrir menu" class="md:hidden p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-vivo-soft dark:hover:bg-vivo-darkCard">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Expansível -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 dark:border-vivo-darkBorder bg-white dark:bg-vivo-darkBg px-5 py-4 space-y-3">
+            <a href="#experiencia" class="block py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-vivo">Experiência</a>
+            <a href="#projetos" class="block py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-vivo">Projetos</a>
+            <a href="#stack" class="block py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-vivo">Stack Técnica</a>
+            <a href="#formacao" class="block py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-vivo">Formação & Certificações</a>
+            <a href="#contato" class="block py-2 text-sm font-semibold text-vivo dark:text-purple-300">Entrar em Contato</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- SEÇÃO HERO -->
+        <section id="inicio" class="relative subtle-grid pt-14 pb-20 sm:pt-20 sm:pb-28 border-b border-slate-100 dark:border-vivo-darkBorder overflow-hidden">
+            <div class="max-w-5xl mx-auto px-5 sm:px-8">
+                <div class="flex flex-col-reverse md:flex-row items-center justify-between gap-10 md:gap-14 animate-fade-up">
+                    
+                    <!-- Coluna de Texto -->
+                    <div class="flex-1 text-center md:text-left">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-vivo-soft dark:bg-vivo-darkCard border border-vivo-border dark:border-vivo-darkBorder text-vivo dark:text-purple-300 text-xs font-medium mb-6">
+                            <span class="w-2 h-2 rounded-full bg-vivo dark:bg-purple-400 animate-pulse"></span>
+                            <span>Santo André, SP • Disponível para conexões</span>
+                        </div>
+
+                        <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight mb-3">
+                            Leonardo Aguiar
+                        </h1>
+
+                        <p class="font-display text-base sm:text-xl font-semibold text-vivo dark:text-purple-300 mb-5">
+                            Estagiário de Engenharia &amp; Análise de Dados | Automação &amp; IA Generativa
+                        </p>
+
+                        <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl mb-8 mx-auto md:mx-0">
+                            Estudante de Análise e Desenvolvimento de Sistemas (<span class="font-medium text-slate-800 dark:text-slate-100">Estácio, conclusão em Junho/2027</span>) com atuação prática na extração, tratamento, integração e validação de grandes volumes de dados em nuvem e on-premise (<span class="font-medium text-slate-800 dark:text-slate-100">GCP BigQuery, Teradata, Oracle</span>). Destaque no uso intensivo de IA Generativa (<span class="font-medium text-slate-800 dark:text-slate-100">GitHub Copilot e Microsoft Copilot</span>) para criar scripts, crawlers e automações operacionais.
+                        </p>
+
+                        <!-- Botões de Ação -->
+                        <div class="flex flex-wrap items-center justify-center md:justify-start gap-3">
+                            <a href="https://www.linkedin.com/in/leonardo-aguiar-287073358" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-vivo hover:bg-vivo-hover text-white text-sm font-medium transition-all shadow-soft hover:shadow-md">
+                                <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                                </svg>
+                                <span>LinkedIn</span>
+                            </a>
+
+                            <button onclick="copyContact('leo.aguiar@gmail.com', this)"
+                                    class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white dark:bg-vivo-darkCard hover:bg-vivo-soft dark:hover:bg-purple-950/40 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-vivo-darkBorder text-sm font-medium transition-colors">
+                                <i data-lucide="copy" class="w-4 h-4 text-vivo dark:text-purple-300"></i>
+                                <span class="copy-label">Copiar E-mail</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Retrato Profissional com Moldura Púrpura -->
+                    <div class="shrink-0 mx-auto md:mx-0">
+                        <div class="relative w-44 h-44 sm:w-56 sm:h-56 rounded-full p-1.5 hero-gradient-ring shadow-glow flex items-center justify-center">
+                            <div class="w-full h-full rounded-full overflow-hidden bg-slate-900 border-4 border-white dark:border-vivo-darkBg flex items-center justify-center">
+                                <img src="Retrato de Estúdio com Sorriso Radiante.png"
+                                     alt="Retrato profissional de Leonardo Aguiar"
+                                     class="w-full h-full object-cover"
+                                     style="object-position: center 22%;"
+                                     onerror="this.onerror=null; this.src='https://placehold.co/400x400/660099/FFFFFF?text=LA';">
+                            </div>
+                            <!-- Selo minimalista -->
+                            <div class="absolute -bottom-2 right-2 bg-white dark:bg-vivo-darkCard border border-vivo-border dark:border-vivo-darkBorder px-3 py-1 rounded-full shadow-sm flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-vivo"></span>
+                                <span class="text-[11px] font-semibold text-vivo dark:text-purple-300">Dados &amp; IA</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO EXPERIÊNCIA PROFISSIONAL -->
+        <section id="experiencia" class="py-16 sm:py-24 border-b border-slate-100 dark:border-vivo-darkBorder">
+            <div class="max-w-5xl mx-auto px-5 sm:px-8">
+                <div class="mb-12">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-vivo dark:text-purple-300">Trajetória</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">
+                        Experiência Profissional
+                    </h2>
+                </div>
+
+                <!-- Timeline Minimalista -->
+                <div class="relative border-l-2 border-vivo-border dark:border-vivo-darkBorder ml-3 sm:ml-4 space-y-12">
+                    
+                    <!-- Experiência 1: Vivo -->
+                    <div class="relative pl-7 sm:pl-10">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-vivo ring-4 ring-white dark:ring-vivo-darkBg"></span>
+                        
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+                            <div>
+                                <div class="flex items-center gap-2.5 flex-wrap">
+                                    <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+                                        Vivo (Telefônica Brasil)
+                                    </h3>
+                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-vivo text-white">
+                                        Atual
+                                    </span>
+                                </div>
+                                <p class="text-sm sm:text-base font-medium text-vivo dark:text-purple-300 mt-0.5">
+                                    Estagiário de Dados
+                                </p>
+                            </div>
+                            <span class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 bg-vivo-soft dark:bg-vivo-darkCard px-3 py-1 rounded-lg self-start">
+                                Setembro/2025 – Presente
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+                            <div class="p-4 rounded-2xl bg-vivo-soft/60 dark:bg-vivo-darkCard border border-vivo-border/70 dark:border-vivo-darkBorder">
+                                <div class="flex items-center gap-2 text-vivo dark:text-purple-300 font-semibold text-sm mb-1.5">
+                                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                                    <span>Automação &amp; IA Generativa</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                    Uso contínuo de <strong>GitHub Copilot</strong> e <strong>Microsoft Copilot</strong> para otimizar queries SQL, desenvolver crawlers em Python para ingestão de dados em dashboards, criar robô de triagem e resposta automática de e-mails temáticos e scripts de integração entre Google BigQuery e Teradata.
+                                </p>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-vivo-soft/60 dark:bg-vivo-darkCard border border-vivo-border/70 dark:border-vivo-darkBorder">
+                                <div class="flex items-center gap-2 text-vivo dark:text-purple-300 font-semibold text-sm mb-1.5">
+                                    <i data-lucide="database" class="w-4 h-4"></i>
+                                    <span>Manipulação &amp; Extração de Dados</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                    Construção e otimização de consultas SQL complexas no <strong>GCP (BigQuery)</strong> e <strong>Teradata</strong> para extrações ad-hoc, estudos de volumetria e geração de bases analíticas de campanhas.
+                                </p>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-vivo-soft/60 dark:bg-vivo-darkCard border border-vivo-border/70 dark:border-vivo-darkBorder">
+                                <div class="flex items-center gap-2 text-vivo dark:text-purple-300 font-semibold text-sm mb-1.5">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                                    <span>Auditoria, Validação &amp; Dashboards</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                    Processamento e atualização diária de bases para dashboards executivos e operacionais (<strong>Power BI</strong>), utilizando visões gerenciais como referência de controle de qualidade para batimento de volumetria e conferência cruzada.
+                                </p>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-vivo-soft/60 dark:bg-vivo-darkCard border border-vivo-border/70 dark:border-vivo-darkBorder">
+                                <div class="flex items-center gap-2 text-vivo dark:text-purple-300 font-semibold text-sm mb-1.5">
+                                    <i data-lucide="git-merge" class="w-4 h-4"></i>
+                                    <span>Engenharia de Dados &amp; ETL</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                    Apoio na modelagem e manutenção de tabelas relacionais (<em>flats</em>), criação de variáveis analíticas e monitoramento de rotinas de ETL via <strong>Oracle SQL Developer</strong> e <strong>Oracle Data Integrator (ODI)</strong>.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experiência 2: Coop -->
+                    <div class="relative pl-7 sm:pl-10">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-purple-300 dark:bg-purple-700 ring-4 ring-white dark:ring-vivo-darkBg"></span>
+                        
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+                                    Cooperativa de Consumo (Coop)
+                                </h3>
+                                <p class="text-sm sm:text-base font-medium text-slate-600 dark:text-purple-300 mt-0.5">
+                                    Jovem Aprendiz
+                                </p>
+                            </div>
+                            <span class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-vivo-darkCard px-3 py-1 rounded-lg self-start">
+                                Abril/2024 – Agosto/2025
+                            </span>
+                        </div>
+
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
+                            Atendimento omnichannel (presencial, iFood e e-commerce), conferência e recebimento de mercadorias, controle rigoroso de inventário, verificação de validade, precificação e suporte logístico/comercial às rotinas de vendas.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO PROJETOS & DESTAQUES TÉCNICOS -->
+        <section id="projetos" class="py-16 sm:py-24 bg-vivo-soft/40 dark:bg-vivo-darkCard/30 border-b border-slate-100 dark:border-vivo-darkBorder">
+            <div class="max-w-5xl mx-auto px-5 sm:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-vivo dark:text-purple-300">Portfólio Prático</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">
+                            Projetos &amp; Destaques Técnicos
+                        </h2>
+                    </div>
+
+                    <!-- Filtros por Categoria -->
+                    <div class="inline-flex p-1 rounded-xl bg-white dark:bg-vivo-darkCard border border-vivo-border dark:border-vivo-darkBorder self-start" role="tablist">
+                        <button onclick="filterProjects('todos', this)" class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-vivo text-white transition-all">
+                            Todos
+                        </button>
+                        <button onclick="filterProjects('dados', this)" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-vivo transition-all">
+                            Automações &amp; Dados
+                        </button>
+                        <button onclick="filterProjects('engenharia', this)" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-vivo transition-all">
+                            Engenharia &amp; Dev
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Grid de Cards -->
+                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    
+                    <!-- Projeto 1 -->
+                    <article data-category="dados engenharia" class="project-card group p-6 rounded-2xl bg-white dark:bg-vivo-darkCard border border-slate-200/80 dark:border-vivo-darkBorder hover:border-vivo/50 dark:hover:border-purple-500/50 transition-all shadow-sm hover:shadow-soft flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-4">
+                                <span class="w-10 h-10 rounded-xl bg-vivo-soft dark:bg-purple-950/60 text-vivo dark:text-purple-300 flex items-center justify-center">
+                                    <i data-lucide="bot" class="w-5 h-5"></i>
+                                </span>
+                                <span class="text-[11px] font-semibold uppercase tracking-wide text-vivo dark:text-purple-300 bg-vivo-soft dark:bg-purple-950/50 px-2.5 py-1 rounded-md">
+                                    Automações &amp; Dados
+                                </span>
+                            </div>
+                            <h3 class="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-vivo dark:group-hover:text-purple-300 transition-colors mb-2">
+                                Automações
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+                                Aprimoramento de crawler automatizado para extração, tratamento e upload diário de bases para dashboards corporativos, eliminando etapas manuais de atualização.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-100 dark:border-vivo-darkBorder">
+                            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-vivo-darkBg text-slate-700 dark:text-slate-300">Python</span>
+                            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-vivo-darkBg text-slate-700 dark:text-slate-300">GitHub Copilot</span>
+                            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-vivo-darkBg text-slate-700 dark:text-slate-300">Automação</span>
+                        </div>
+                    </article>
+
+                    <!-- Projeto 2 -->
+                    <article data-category="dados engenharia" class="project-card group p-6 rounded-2xl bg-white dark:bg-vivo-darkCard border border-slate-200/80 dark:border-vivo-darkBorder hover:border-vivo/50 dark:hover:border-purple-500/50 transition-all shadow-sm hover:shadow-soft flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-4">
+                                <span class="w-10 h-10 rounded-xl bg-vivo-soft dark:bg-purple-950/60 text-vivo dark:text-purple-300 flex items-center justify-center">
+                                    <i data-lucide="mail-check" class="w-5 h-5"></i>
+                                </span>
+                                <span class="text-[11px] font-semibold uppercase tracking-wide text-vivo dark:text-purple-300 bg-vivo-soft dark:bg-purple-950/50 px-2.5 py-1 rounded-md">
+                                    Automações &amp; Dados
+                                </span>
+                            </div>
+                            <h3 class="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-vivo dark:group-hover:text-purple-300 transition-colors mb-2">
+                                Bot de Triagem e Resposta Automática de E-mails
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+                                Automação inteligente que monitora a caixa de entrada, identifica temas específicos em e-mails recebidos e dispara respostas padronizadas sem intervenção manual.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-100 dark:border-vivo-darkBorder">
+                            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-vivo-darkBg text-slate-700 dark:text-slate-300">Python</span>
+                            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-vivo-darkBg text-slate-700 dark:text-slate-300">IA Generativa</span>
+                            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-vivo-darkBg text-slate-700 dark:text-slate-300">RPA / Fluxos</span>
+                        </div>
+                    </article>
+
+                    <!-- Projeto 3 -->
+                    <article data-category="dados engenharia" class="project-card group p-6 rounded-2xl bg-white dark:bg-vivo-darkCard border border-slate-200/80 dark:border-vivo-darkBorder hover:border-vivo/50 dark:hover:border-purple-500/50 transition-all shadow-sm hover:shadow-soft flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-4">
+                                <span class="w-10 h-10 rounded-xl bg-vivo-soft dark:bg-purple-950/60 text-vivo dark:text-purple-300 flex items-center justify-center">
+                                    <i data-lucide="arrow-left-right" class="w-5 h-5"></i>
+                                </span>
+                                <span class="text-[11px] font-semibold uppercase tracking-wide text-vivo dark:text-purple-300 bg-vivo-soft dark:bg-purple-950/50 px-2.5 py-1 rounded-md">
+                                    Engenharia &amp; Dev
+                                </span>
+                            </div>
+                            <h3 class="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-vivo dark:group-hover:text-purple-300 transition-colors mb-2">
+                                Pipeline de Integração BigQuery ↔ Teradata
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+                                Adaptação e automação de scripts para consulta, cruzamento e conciliação de bases entre Google Cloud Platform (BigQuery) e ambiente on-premise Teradata.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-100 dark:border-vivo-darkBorder">
+                            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-vivo-darkBg text-slate-700 dark:text-slate-300">SQL</span>
+                            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-vivo-darkBg text-slate-700 dark:text-slate-300">GCP BigQuery</span>
+                            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-vivo-darkBg text-slate-700 dark:text-slate-300">Teradata</span>
+                            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-vivo-darkBg text-slate-700 dark:text-slate-300">Microsoft Copilot</span>
+                        </div>
+                    </article>
+
+                    <!-- Projeto 4 -->
+                    <article data-category="dados" class="project-card group p-6 rounded-2xl bg-white dark:bg-vivo-darkCard border border-slate-200/80 dark:border-vivo-darkBorder hover:border-vivo/50 dark:hover:border-purple-500/50 transition-all shadow-sm hover:shadow-soft flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-4">
+                                <span class="w-10 h-10 rounded-xl bg-vivo-soft dark:bg-purple-950/60 text-vivo dark:text-purple-300 flex items-center justify-center">
+                                    <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                                </span>
+                                <span class="text-[11px] font-semibold uppercase tracking-wide text-vivo dark:text-purple-300 bg-vivo-soft dark:bg-purple-950/50 px-2.5 py-1 rounded-md">
+                                    Automações &amp; Dados
+                                </span>
+                            </div>
+                            <h3 class="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-vivo dark:group-hover:text-purple-300 transition-colors mb-2">
+                                Auditoria &amp; Batimento de Volumetria em Power BI
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+                                Rotina diária de processamento e conferência cruzada entre extrações analíticas sob demanda (campanhas) e indicadores sumarizados em dashboards gerenciais.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-100 dark:border-vivo-darkBorder">
+                            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-vivo-darkBg text-slate-700 dark:text-slate-300">SQL</span>
+                            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-vivo-darkBg text-slate-700 dark:text-slate-300">Power BI</span>
+                            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-vivo-darkBg text-slate-700 dark:text-slate-300">DAX</span>
+                            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-vivo-darkBg text-slate-700 dark:text-slate-300">Data Quality</span>
+                        </div>
+                    </article>
+
+                    <!-- Projeto 5 -->
+                    <article data-category="engenharia" class="project-card md:col-span-2 group p-6 rounded-2xl bg-white dark:bg-vivo-darkCard border border-slate-200/80 dark:border-vivo-darkBorder hover:border-vivo/50 dark:hover:border-purple-500/50 transition-all shadow-sm hover:shadow-soft flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-4">
+                                <span class="w-10 h-10 rounded-xl bg-vivo-soft dark:bg-purple-950/60 text-vivo dark:text-purple-300 flex items-center justify-center">
+                                    <i data-lucide="film" class="w-5 h-5"></i>
+                                </span>
+                                <span class="text-[11px] font-semibold uppercase tracking-wide text-vivo dark:text-purple-300 bg-vivo-soft dark:bg-purple-950/50 px-2.5 py-1 rounded-md">
+                                    Engenharia &amp; Dev • Projeto Pessoal
+                                </span>
+                            </div>
+                            <h3 class="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-vivo dark:group-hover:text-purple-300 transition-colors mb-2">
+                                Pipeline de Edição Automatizada de Vídeo
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5 max-w-3xl">
+                                Projeto pessoal de automação multimídia que detecta e remove silêncios, aplica cortes dinâmicos de ritmo e gera legendas sincronizadas via transcrição automática para vídeos verticais (1080×1920 a 60fps).
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-100 dark:border-vivo-darkBorder">
+                            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-vivo-darkBg text-slate-700 dark:text-slate-300">Python</span>
+                            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-vivo-darkBg text-slate-700 dark:text-slate-300">OpenAI Whisper</span>
+                            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-vivo-darkBg text-slate-700 dark:text-slate-300">MoviePy</span>
+                            <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-vivo-darkBg text-slate-700 dark:text-slate-300">FFmpeg</span>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO STACK TECNOLÓGICA & COMPETÊNCIAS -->
+        <section id="stack" class="py-16 sm:py-24 border-b border-slate-100 dark:border-vivo-darkBorder">
+            <div class="max-w-5xl mx-auto px-5 sm:px-8">
+                <div class="mb-12">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-vivo dark:text-purple-300">Ferramentas &amp; Domínio</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">
+                        Stack Tecnológica &amp; Competências
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <!-- Bloco 1 -->
+                    <div class="p-6 rounded-2xl border border-slate-200/80 dark:border-vivo-darkBorder bg-white dark:bg-vivo-darkCard">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="w-9 h-9 rounded-xl bg-vivo text-white flex items-center justify-center">
+                                <i data-lucide="cpu" class="w-4 h-4"></i>
+                            </span>
+                            <h3 class="font-display font-bold text-slate-900 dark:text-white">IA Generativa &amp; Automação</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-vivo-soft dark:bg-vivo-darkBg text-vivo dark:text-purple-200 border border-vivo-border dark:border-vivo-darkBorder">GitHub Copilot</span>
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-vivo-soft dark:bg-vivo-darkBg text-vivo dark:text-purple-200 border border-vivo-border dark:border-vivo-darkBorder">Microsoft Copilot</span>
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-vivo-soft dark:bg-vivo-darkBg text-vivo dark:text-purple-200 border border-vivo-border dark:border-vivo-darkBorder">Engenharia de Prompts</span>
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-vivo-soft dark:bg-vivo-darkBg text-vivo dark:text-purple-200 border border-vivo-border dark:border-vivo-darkBorder">Web Crawlers / Scraping</span>
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-vivo-soft dark:bg-vivo-darkBg text-vivo dark:text-purple-200 border border-vivo-border dark:border-vivo-darkBorder">Automações em Python</span>
+                        </div>
+                    </div>
+
+                    <!-- Bloco 2 -->
+                    <div class="p-6 rounded-2xl border border-slate-200/80 dark:border-vivo-darkBorder bg-white dark:bg-vivo-darkCard">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="w-9 h-9 rounded-xl bg-vivo text-white flex items-center justify-center">
+                                <i data-lucide="cloud" class="w-4 h-4"></i>
+                            </span>
+                            <h3 class="font-display font-bold text-slate-900 dark:text-white">Dados &amp; Nuvem</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-vivo-soft dark:bg-vivo-darkBg text-vivo dark:text-purple-200 border border-vivo-border dark:border-vivo-darkBorder">Google Cloud Platform (BigQuery)</span>
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-vivo-soft dark:bg-vivo-darkBg text-vivo dark:text-purple-200 border border-vivo-border dark:border-vivo-darkBorder">Teradata</span>
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-vivo-soft dark:bg-vivo-darkBg text-vivo dark:text-purple-200 border border-vivo-border dark:border-vivo-darkBorder">Oracle SQL Developer</span>
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-vivo-soft dark:bg-vivo-darkBg text-vivo dark:text-purple-200 border border-vivo-border dark:border-vivo-darkBorder">Oracle Data Integrator (ODI)</span>
+                        </div>
+                    </div>
+
+                    <!-- Bloco 3 -->
+                    <div class="p-6 rounded-2xl border border-slate-200/80 dark:border-vivo-darkBorder bg-white dark:bg-vivo-darkCard">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="w-9 h-9 rounded-xl bg-vivo text-white flex items-center justify-center">
+                                <i data-lucide="code-2" class="w-4 h-4"></i>
+                            </span>
+                            <h3 class="font-display font-bold text-slate-900 dark:text-white">Linguagens &amp; BI</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-vivo-soft dark:bg-vivo-darkBg text-vivo dark:text-purple-200 border border-vivo-border dark:border-vivo-darkBorder">SQL</span>
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-vivo-soft dark:bg-vivo-darkBg text-vivo dark:text-purple-200 border border-vivo-border dark:border-vivo-darkBorder">Python</span>
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-vivo-soft dark:bg-vivo-darkBg text-vivo dark:text-purple-200 border border-vivo-border dark:border-vivo-darkBorder">Power BI</span>
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-vivo-soft dark:bg-vivo-darkBg text-vivo dark:text-purple-200 border border-vivo-border dark:border-vivo-darkBorder">DAX</span>
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-vivo-soft dark:bg-vivo-darkBg text-vivo dark:text-purple-200 border border-vivo-border dark:border-vivo-darkBorder">Modelagem de Dados</span>
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-vivo-soft dark:bg-vivo-darkBg text-vivo dark:text-purple-200 border border-vivo-border dark:border-vivo-darkBorder">HTML5 • CSS3 • JS</span>
+                        </div>
+                    </div>
+
+                    <!-- Bloco 4 -->
+                    <div class="p-6 rounded-2xl border border-slate-200/80 dark:border-vivo-darkBorder bg-white dark:bg-vivo-darkCard">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="w-9 h-9 rounded-xl bg-vivo text-white flex items-center justify-center">
+                                <i data-lucide="layers" class="w-4 h-4"></i>
+                            </span>
+                            <h3 class="font-display font-bold text-slate-900 dark:text-white">Metodologias &amp; Processos</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-vivo-soft dark:bg-vivo-darkBg text-vivo dark:text-purple-200 border border-vivo-border dark:border-vivo-darkBorder">Processos de ETL</span>
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-vivo-soft dark:bg-vivo-darkBg text-vivo dark:text-purple-200 border border-vivo-border dark:border-vivo-darkBorder">Validação &amp; Batimento de Volumetria</span>
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-vivo-soft dark:bg-vivo-darkBg text-vivo dark:text-purple-200 border border-vivo-border dark:border-vivo-darkBorder">Lean Six Sigma (Yellow Belt)</span>
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-vivo-soft dark:bg-vivo-darkBg text-vivo dark:text-purple-200 border border-vivo-border dark:border-vivo-darkBorder">Excel Avançado</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO FORMAÇÃO, CERTIFICAÇÕES & IDIOMAS -->
+        <section id="formacao" class="py-16 sm:py-24">
+            <div class="max-w-5xl mx-auto px-5 sm:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                    
+                    <!-- Coluna Formação & Idiomas (5 cols) -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-vivo dark:text-purple-300">Base Acadêmica</span>
+                            <h2 class="font-display text-2xl font-bold text-slate-900 dark:text-white mt-1">
+                                Formação &amp; Idiomas
+                            </h2>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-vivo text-white shadow-soft">
+                            <div class="flex items-center gap-2 text-purple-200 text-xs font-semibold uppercase tracking-wider mb-2">
+                                <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                                <span>Ensino Superior</span>
+                            </div>
+                            <h3 class="font-display text-lg font-bold leading-snug">
+                                Tecnólogo em Análise e Desenvolvimento de Sistemas
+                            </h3>
+                            <p class="text-purple-100 text-sm mt-1">Estácio</p>
+                            <div class="mt-4 pt-3 border-t border-white/15 flex items-center justify-between text-xs text-purple-100">
+                                <span>Início: Fev/2025</span>
+                                <span class="font-semibold bg-white/15 px-2.5 py-1 rounded-md">Conclusão: Jun/2027</span>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-2xl border border-slate-200/80 dark:border-vivo-darkBorder bg-white dark:bg-vivo-darkCard">
+                            <div class="flex items-center gap-2 text-vivo dark:text-purple-300 text-sm font-semibold mb-3">
+                                <i data-lucide="globe" class="w-4 h-4"></i>
+                                <span>Idiomas</span>
+                            </div>
+                            <div class="space-y-2.5 text-sm">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-medium text-slate-800 dark:text-slate-200">Português</span>
+                                    <span class="text-xs font-medium text-vivo dark:text-purple-300 bg-vivo-soft dark:bg-vivo-darkBg px-2.5 py-1 rounded-md">Nativo</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="font-medium text-slate-800 dark:text-slate-200">Inglês</span>
+                                    <span class="text-xs font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-vivo-darkBg px-2.5 py-1 rounded-md">Básico / Leitura Técnica</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coluna Certificações (7 cols) -->
+                    <div class="lg:col-span-7">
+                        <div class="mb-6">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-vivo dark:text-purple-300">Qualificações</span>
+                            <h2 class="font-display text-2xl font-bold text-slate-900 dark:text-white mt-1">
+                                Cursos &amp; Certificações
+                            </h2>
+                        </div>
+
+                        <div class="space-y-3">
+                            <!-- Destaque Yellow Belt -->
+                            <div class="p-4 rounded-2xl bg-vivo-soft dark:bg-vivo-darkCard border border-vivo-border dark:border-purple-700/50 flex items-start gap-3.5">
+                                <span class="w-9 h-9 rounded-xl bg-vivo text-white flex items-center justify-center shrink-0 mt-0.5">
+                                    <i data-lucide="award" class="w-4 h-4"></i>
+                                </span>
+                                <div>
+                                    <div class="flex items-center gap-2 flex-wrap">
+                                        <h3 class="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white">
+                                            Certificação Lean Six Sigma – Yellow Belt
+                                        </h3>
+                                        <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-vivo text-white">Vivo</span>
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
+                                        Melhoria contínua, mapeamento de processos e redução de falhas operacionais.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Certificação 2 -->
+                            <div class="p-4 rounded-2xl bg-white dark:bg-vivo-darkCard border border-slate-200/80 dark:border-vivo-darkBorder flex items-start gap-3.5">
+                                <span class="w-9 h-9 rounded-xl bg-vivo-soft dark:bg-purple-950/60 text-vivo dark:text-purple-300 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i data-lucide="database-zap" class="w-4 h-4"></i>
+                                </span>
+                                <div>
+                                    <h3 class="font-display font-semibold text-sm sm:text-base text-slate-900 dark:text-white">
+                                        Modelagem de Dados
+                                    </h3>
+                                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">
+                                        Modelagem conceitual, lógica e física, estruturação de bancos relacionais e integridade.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Certificação 3 -->
+                            <div class="p-4 rounded-2xl bg-white dark:bg-vivo-darkCard border border-slate-200/80 dark:border-vivo-darkBorder flex items-start gap-3.5">
+                                <span class="w-9 h-9 rounded-xl bg-vivo-soft dark:bg-purple-950/60 text-vivo dark:text-purple-300 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i data-lucide="terminal" class="w-4 h-4"></i>
+                                </span>
+                                <div>
+                                    <h3 class="font-display font-semibold text-sm sm:text-base text-slate-900 dark:text-white">
+                                        Python
+                                    </h3>
+                                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">
+                                        Fundamentos da linguagem, estruturas de dados, lógica de programação e automação de tarefas.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Certificação 4 -->
+                            <div class="p-4 rounded-2xl bg-white dark:bg-vivo-darkCard border border-slate-200/80 dark:border-vivo-darkBorder flex items-start gap-3.5">
+                                <span class="w-9 h-9 rounded-xl bg-vivo-soft dark:bg-purple-950/60 text-vivo dark:text-purple-300 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i data-lucide="layout" class="w-4 h-4"></i>
+                                </span>
+                                <div>
+                                    <h3 class="font-display font-semibold text-sm sm:text-base text-slate-900 dark:text-white">
+                                        Desenvolvimento Web (HTML, CSS e JavaScript)
+                                    </h3>
+                                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">
+                                        Estruturação semântica de páginas, estilização responsiva e interatividade web.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Certificação 5 -->
+                            <div class="p-4 rounded-2xl bg-white dark:bg-vivo-darkCard border border-slate-200/80 dark:border-vivo-darkBorder flex items-start gap-3.5">
+                                <span class="w-9 h-9 rounded-xl bg-vivo-soft dark:bg-purple-950/60 text-vivo dark:text-purple-300 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i data-lucide="shield-check" class="w-4 h-4"></i>
+                                </span>
+                                <div>
+                                    <h3 class="font-display font-semibold text-sm sm:text-base text-slate-900 dark:text-white">
+                                        Desvendando a Blockchain
+                                    </h3>
+                                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">
+                                        Fundamentos de descentralização, mecanismos de validação, segurança e rastreabilidade de dados.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- RODAPÉ / CONTATO MINIMALISTA -->
+    <footer id="contato" class="bg-vivo-soft dark:bg-vivo-darkCard border-t border-vivo-border dark:border-vivo-darkBorder py-14 sm:py-16">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-vivo-border/80 dark:border-vivo-darkBorder">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-vivo dark:text-purple-300">Vamos conversar</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">
+                        Conecte-se comigo
+                    </h2>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 max-w-md">
+                        Aberto a oportunidades e trocas sobre Engenharia de Dados, Análise, Automação e Inteligência Artificial.
+                    </p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row flex-wrap gap-3 w-full md:w-auto">
+                    <button onclick="copyContact('leo.aguiar@gmail.com', this)"
+                            class="inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl bg-vivo hover:bg-vivo-hover text-white text-sm font-medium transition-all shadow-sm">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        <span class="copy-label">leo.aguiar@gmail.com</span>
+                    </button>
+
+                    <a href="https://www.linkedin.com/in/leonardo-aguiar-287073358" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl bg-white dark:bg-vivo-darkBg hover:bg-purple-50 dark:hover:bg-purple-950/50 text-vivo dark:text-purple-200 border border-vivo-border dark:border-vivo-darkBorder text-sm font-medium transition-colors">
+                        <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                        </svg>
+                        <span>LinkedIn</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-4">
+                    <span class="inline-flex items-center gap-1.5">
+                        <i data-lucide="map-pin" class="w-3.5 h-3.5 text-vivo dark:text-purple-300"></i>
+                        Santo André, SP
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <i data-lucide="phone" class="w-3.5 h-3.5 text-vivo dark:text-purple-300"></i>
+                        (11) 95960-7562
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <i data-lucide="mail" class="w-3.5 h-3.5 text-vivo dark:text-purple-300"></i>
+                        leo.aguiar@gmail.com
+                    </span>
+                </div>
+                <p>© 2026 Leonardo Aguiar. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast de Notificação Discreto -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-vivo text-white text-sm font-medium shadow-lg">
+            <i data-lucide="check" class="w-4 h-4"></i>
+            <span id="toast-message">Copiado para a área de transferência!</span>
+        </div>
+    </div>
+
+    <!-- Scripts de Interatividade -->
+    <script>
+        // Inicializar ícones Lucide
+        lucide.createIcons();
+
+        // Alternância de Tema (Claro / Escuro)
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const htmlEl = document.documentElement;
+
+        // Respeitar preferência salva ou padrão claro minimalista
+        if (localStorage.getItem('theme') === 'dark') {
+            htmlEl.classList.add('dark');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            const isDark = htmlEl.classList.contains('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        });
+
+        // Menu Mobile Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Fechar menu mobile ao clicar em um link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Filtro de Projetos por Categoria
+        function filterProjects(category, clickedBtn) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-vivo', 'text-white');
+                btn.classList.add('text-slate-600', 'dark:text-slate-300');
+            });
+
+            clickedBtn.classList.add('bg-vivo', 'text-white');
+            clickedBtn.classList.remove('text-slate-600', 'dark:text-slate-300');
+
+            const cards = document.querySelectorAll('.project-card');
+            cards.forEach(card => {
+                const categories = card.getAttribute('data-category');
+                if (category === 'todos' || categories.includes(category)) {
+                    card.style.display = 'flex';
+                    card.classList.add('animate-fade-up');
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Função de Cópia Segura para Clipboard com Feedback Visual
+        function copyContact(text, buttonEl) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            // Atualizar label do botão temporariamente
+            const labelEl = buttonEl.querySelector('.copy-label');
+            if (labelEl) {
+                const originalText = labelEl.textContent;
+                labelEl.textContent = 'Copiado!';
+                setTimeout(() => {
+                    labelEl.textContent = originalText;
+                }, 2200);
+            }
+
+            // Exibir Toast
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = `E-mail copiado: ${text}`;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2600);
+        }
+    </script>
+</body>
+</html>
